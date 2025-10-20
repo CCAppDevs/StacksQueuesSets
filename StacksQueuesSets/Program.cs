@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Text.RegularExpressions;
 
 namespace StacksQueuesSets
 {
@@ -6,98 +7,39 @@ namespace StacksQueuesSets
     {
         static void Main(string[] args)
         {
-            // "Array style collections/lists"
+            // I have a whole lot of text (presidential state of the union)
+            // I want to see how frequently a particular word is said
 
-            // Linked List (like our own class from earlier)
-            LinkedList<string> bbqlist = new LinkedList<string>();
-            bbqlist.AddLast("Chips");
-            bbqlist.AddLast("Potato Salad");
-            bbqlist.AddLast("Burgers");
 
-            Console.WriteLine("BBQ List Contents:");
-            foreach (var item in bbqlist)
+            // dictionary<string, int>
+            Dictionary<string, int> freqDist = new Dictionary<string, int>();
+
+            string source = "The quick brown fox jumped over the fence. The fox was chasing a cat.";
+
+            // strip special characters
+            string modifiedString = Regex.Replace(source, "[^a-z0-9 ]", "", RegexOptions.IgnoreCase).ToLower();
+
+            Console.WriteLine(modifiedString);
+
+            string[] words = modifiedString.Split(" ");
+
+            foreach (string word in words)
             {
-                Console.WriteLine(item);
+                Console.WriteLine($"{word}");
+
+                if (!freqDist.ContainsKey(word))
+                {
+                    freqDist[word] = 0;
+                }
+
+                // add the word to the dictionary.
+                freqDist[word] += 1;
             }
 
-
-            // Queues - FIFO
-            Queue<string> queue = new Queue<string>();
-            queue.Enqueue("Mike");
-            queue.Enqueue("Alice");
-            queue.Enqueue("Amy");
-
-            int count = queue.Count(); // can't use count as an upper bounds because we are removing elements each time
-            Console.WriteLine("\n\nQueue Contents");
-            for (int i = 0; i < count; i++)
-            {
-                Console.WriteLine(queue.Dequeue());
-            }
-
-
-            // Stack - LIFO
-            Stack<string> stack = new Stack<string>();
-            stack.Push("Mike");
-            stack.Push("Alice");
-            stack.Push("Amy");
-
-            count = stack.Count(); // can't use count as upper bounds because we are removing elements each time
-            Console.WriteLine("\n\nStack Contents");
-            for (int i = 0; i < count; i++)
-            {
-                Console.WriteLine(stack.Pop());
-            }
-
-
-            // Set-type collections (not like arrays, no index, uses keys instead of numerical indexes)
-
-
-            // HashSet - Keeps unique values in an unsorted collection (no indexes)
-            HashSet<string> uniqueNames = new HashSet<string>();
-
-            uniqueNames.Add("Mike");
-            uniqueNames.Add("Alice");
-            uniqueNames.Add("Amy");
-            uniqueNames.Add("Mike");
-            uniqueNames.Add("Alice");
-            uniqueNames.Add("Amy");
-
-            Console.WriteLine("\n\nHashSet Contents");
-            foreach (var item in uniqueNames)
-            {
-                Console.WriteLine(item);
-            }
-
-            Console.WriteLine($"\n\nChecking for existence of Mike using a hashset: {uniqueNames.Contains("Mike")}");
-
-            // key-value types
-            Console.WriteLine("\n\nCreating a Hashtable using showing what file extensions are opened by what programs.\n");
-            Hashtable opensWith = new Hashtable(); // depricated, use Dictionary
-
-            opensWith.Add(".txt", "notepad.exe");
-            opensWith.Add(".png", "paint.exe");
-            opensWith.Add(".html", "chrome.exe");
-            //opensWith.Add(".jpg", "paint.exe");
-
-            Console.WriteLine($".html files are opened in {opensWith[".html"]}");
-            Console.WriteLine($".txt files are opened in {opensWith[".txt"]}");
-            Console.WriteLine($".png files are opened in {opensWith[".png"]}");
-            Console.WriteLine($".jpg files are opened in {opensWith[".jpg"]}");
-
-            // Modern version, useful with linq and using any data type we specify
-            Dictionary<string, bool> attendance = new Dictionary<string, bool>();
-            attendance.Add("Jesse", true);
-            attendance.Add("Sarah", true);
-            attendance.Add("Ashton", false);
-
-            Console.WriteLine($"\n\nGetting all people who attended college in my family.");
-            var attendedCollege = attendance.Where(person => person.Value == true).ToList();
-
-            foreach (var person in attendedCollege)
-            {
-                Console.WriteLine(person.Key);
-            }
-            
+            // The - 1
+            // quick - 1
+            // ...
+            // cat. - 1
         }
     }
 }
